@@ -1,4 +1,4 @@
-const cacheName="english-publication-8e622e3a0a5303f2ac4ffe90";
+const cacheName="english-publication-8e622e3a0a5303f2ac4ffe91";
 const urls=["./English.html","./english_cards.js","./english_lessons.js","./app.js?v=37","./mis_cards.js?v=37","./fotos-1.js?v=37","./Connectors.html","./connectors-icon.png","./connectors-plate.png","./Adjectives.html","./adjectives-icon.png","./adjectives-plate.png","./manifest.json"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("english-")&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
