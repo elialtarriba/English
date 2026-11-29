@@ -96,7 +96,7 @@ dialog::backdrop{background:#21170e80;backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div class="wrap">
-<div class="topbar"><a class="btn" href="English.html">⌂ ELI English</a><span class="ver">V3</span><button id="homeBtn" hidden>← Inicio</button></div>
+<div class="topbar"><a class="btn" href="English.html">⌂ ELI English</a><span class="ver">V4</span><button id="homeBtn" hidden>← Inicio</button></div>
 <main id="app"></main>
 </div>
 <dialog id="settings" aria-labelledby="setTitle"><div class="dlg-top"><div><div class="eyebrow">A tu gusto</div><h2 id="setTitle" style="margin:0">Ajustes</h2></div><button id="closeSet" aria-label="Cerrar ajustes">✕</button></div><div class="dlg-body">
@@ -314,4 +314,9 @@ $('#voice').onchange=()=>{const v=voices[Number($('#voice').value)];if(v){state.
 $('#testVoice').onclick=()=>speak('I am absolutely thrilled to meet you.');
 if('speechSynthesis'in window){speechSynthesis.addEventListener('voiceschanged',loadVoices);loadVoices();}
 applyTheme();route();
+
+// Uso sin conexión: registra el service worker si aún no lo está y avisa cuando no hay internet
+(function(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>{if(!r)navigator.serviceWorker.register('sw.js?v=16&build=20261025-v14-conflicts').catch(()=>{})}).catch(()=>{});}catch(_){}
+ const bar=document.createElement('div');bar.id='offlineBar';bar.setAttribute('role','status');bar.textContent='📴 Sin conexión · la app funciona igual';bar.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:30px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 18px #0003;white-space:nowrap';
+ const upd=()=>{bar.hidden=navigator.onLine;};upd();document.body.appendChild(bar);addEventListener('online',upd);addEventListener('offline',upd);})();
 </script></body></html>
